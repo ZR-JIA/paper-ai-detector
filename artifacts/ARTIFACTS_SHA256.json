@@ -1,0 +1,17 @@
+{
+  "domain_6_calibration.json": "e9c24d8c6d21d85b851d1d0aeafb0e9392dc32e9878fd12c8df88f794fbac690",
+  "human_cadence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "human_cadence/corridors.py": "e5a0e78b2701e9478d7853f2c16da8d9f424298d183f3580d79b7e6e9e478c4b",
+  "prose_shield/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prose_shield/documents.py": "5eef9a0d9b2240a9d7cb1e843b73406675235285ce0ef8f9484b5cbc43dc08d3",
+  "prose_shield/dual_scale.py": "e8e3fdf1c9bf9a3057d5388010e3400d4a160ac8bfc704851bba1ea7f8d513c4",
+  "prose_shield/model_runtime.py": "ac517010a0555f2fd9cad3555d1ac2a6774d1fc37208457d165fe65cdf00e2d0",
+  "prose_shield/network.py": "b3eb5e03cad33537a5e394d6eb3d0e64b09b58db92f8198f3cbb0bfe9ecfa02b",
+  "prose_shield/rhythm_features.py": "0edd621e1b133dd47207fbf4328597261362c0b0d02a6303637a96fae8c01dd7",
+  "prose_shield/tcn_block_attention.py": "fa5e55d2b0d31520173cd3a99c3de9dd914cdcecf6c97b4d97b32158778faeec",
+  "prose_shield_production_artifact.pt": "2fc19af25d3d4a599bc4c705cf87fa323c40823eefcbf019aba38e9c87bbddbf",
+  "prose_shield_v21_tcn_block_attn.pt": "5e326d245bce84021edc8fc8066e19f38980087dd577c5ca2024f1eef66fce30",
+  "prose_shield_v22_router.json": "88e7d05770ca0dd717fc1dccb08e4dc0256b339ec11d28e42b8f495a86ca4c7c",
+  "table_v22_nyquist_upsampling_ablation.csv": "683e52b5e9efa3d7ba841f8d15993100414f869814c62e47f76d0a033c77e99f",
+  "v22_router_and_cusum.py": "754d2479192f826e710abf4eb87658921e725235c8281ffa642c385e080ee816"
+}
