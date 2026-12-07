@@ -1,5 +1,6 @@
 {
   "domain_6_calibration.json": "e9c24d8c6d21d85b851d1d0aeafb0e9392dc32e9878fd12c8df88f794fbac690",
+  "holocadence_v30_pivotgo.pt": "d9fffc73dd303adab9033ea86416ca6314afe6766af0893eaaa5f4dbae949a84",
   "human_cadence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "human_cadence/corridors.py": "e5a0e78b2701e9478d7853f2c16da8d9f424298d183f3580d79b7e6e9e478c4b",
   "prose_shield/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -12,6 +13,7 @@
   "prose_shield_production_artifact.pt": "2fc19af25d3d4a599bc4c705cf87fa323c40823eefcbf019aba38e9c87bbddbf",
   "prose_shield_v21_tcn_block_attn.pt": "5e326d245bce84021edc8fc8066e19f38980087dd577c5ca2024f1eef66fce30",
   "prose_shield_v22_router.json": "88e7d05770ca0dd717fc1dccb08e4dc0256b339ec11d28e42b8f495a86ca4c7c",
+  "proshield_v23_100k_calibrator.json": "0099adb9112d20240cb26a9a69e3eadf9e7b9b2cca4dd73dae78935d1b5ecfcd",
   "table_v22_nyquist_upsampling_ablation.csv": "683e52b5e9efa3d7ba841f8d15993100414f869814c62e47f76d0a033c77e99f",
   "v22_router_and_cusum.py": "754d2479192f826e710abf4eb87658921e725235c8281ffa642c385e080ee816"
 }
