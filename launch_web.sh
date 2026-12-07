@@ -15,7 +15,7 @@ if [[ -z "$PY_CMD" ]]; then
 fi
 
 if [[ $# -eq 0 ]]; then
-  echo "Starting ProseShield Paper AI Detector Web UI at http://127.0.0.1:8765/"
+  echo "Starting HoloCadence-1D / ProseShield Paper AI Detector v2.0.0 Web UI at http://127.0.0.1:8765/"
   exec "$PY_CMD" -B -m paper_ai_detector serve --host 127.0.0.1 --port 8765
 else
   exec "$PY_CMD" -B -m paper_ai_detector "$@"

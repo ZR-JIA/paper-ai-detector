@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paper-ai-detector"
-version = "1.0.0"
-description = "Offline CPU scientific paper structural AI-risk detector, minimum-applicable-window segment localizer, local Web UI, and stdio MCP server (ProseShield v2.2)."
+version = "2.0.0"
+description = "Offline CPU scientific paper structural AI-risk detector, genre-conformal calibrator, Haar wavelet hybrid localizer, optional mountable lexical bag-of-words add-on, local Web UI, and stdio MCP server (HoloCadence-1D v3.0 + ProseShield v2.3/v2.2)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [
   { name = "Chenchen Wang", email = "wangchengzhi22@mails.ucas.ac.cn" }
 ]
-keywords = ["ai-detection", "scientific-writing", "stylometry", "mcp-server", "nlp", "pytorch"]
+keywords = ["ai-detection", "scientific-writing", "stylometry", "wavelet-changepoint", "mcp-server", "nlp", "pytorch"]
 dependencies = [
   "torch>=2.0.0",
   "numpy>=1.24.0",

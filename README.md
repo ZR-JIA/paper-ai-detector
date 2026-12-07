@@ -1,37 +1,83 @@
-# ProseShield Paper AI Detector & Segment Localizer / 科研论文 AI 风险检测与分段定位工具
+# HoloCadence-1D & ProseShield · Paper AI Detector v2.0.0 / 科研论文一维结构 AI 检测与小波混合切片定位工具
 
 <p align="center">
-  <img src="assets/cover_architecture.png" alt="ProseShield v2.2 Lexicon-Blind Dual-Scale Architecture and Length-Adaptive Routing" width="100%">
+  <img src="assets/cover_banner_v2.png" alt="HoloCadence-1D & ProseShield Paper AI Detector v2.0.0 — 126-Year Stylistic Velocity Jump (dψ1/dt) & Symbolic-Spectral Wavelet Architecture" width="100%">
 </p>
 
 <p align="center">
-  <em>Lexicon-blind dual-scale temporal convolution, 16-block discourse attention, length-adaptive routing, 32-step integrated gradients, and hybrid CUSUM + ΔL1 switch localization (<a href="assets/cover_architecture.pdf">Vector PDF</a>).</em>
+  <em><strong>Repository Cover (<a href="assets/cover_banner_v2.pdf">Vector PDF</a>):</strong> (Left) 126-year first-order stylistic derivative <code>dψ₁/dt</code> across <code>1,065,777</code> papers (<code>1900–2026</code>, <code>29,444</code> journal × genre × modality fixed-effect cells) revealing 123 years of <code>±2σ</code> pre-LLM stationarity shattered by the <code>+0.050 SD/yr</code> (<code>z = 6.3, p = 3e−10</code>) post-2023 velocity jump; (Right) <code>HoloCadence-1D v3.0</code> content-lexicon-blind symbolic-spectral &amp; Haar wavelet hybrid localizer (<a href="assets/cover_architecture.pdf">Architecture Vector PDF</a> · <a href="assets/cover_architecture.png">High-Res PNG</a>).</em>
 </p>
 
+[![Release](https://img.shields.io/badge/Release-v2.0.0-1F3A73)](https://github.com/chengqing198-lang/paper-ai-detector/releases)
 [![Preprint DOI](https://img.shields.io/badge/Preprint_v2.6_DOI-10.5281%2Fzenodo.24917410-0B5394)](https://doi.org/10.5281/zenodo.24917410)
 [![Concept DOI](https://img.shields.io/badge/Preprint_Latest-10.5281%2Fzenodo.24832556-1F6F8B)](https://doi.org/10.5281/zenodo.24832556)
-[![Replication Archive](https://img.shields.io/badge/Replication_v1.4.0-10.5281%2Fzenodo.24918040-2E7D32)](https://doi.org/10.5281/zenodo.24918040)
+[![Replication Archive](https://img.shields.io/badge/Replication_v1.4.0-10.5281%2Fzenodo.24918040-C85A17)](https://doi.org/10.5281/zenodo.24918040)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4B5563)](LICENSE)
 
 ---
 
-## Overview / 简介
+## What's New in v2.0.0 / v2.0.0 核心升级
 
-**English** — An offline, pure-CPU (**~0.11 s/paper**, `1.47 MB` bundled weights) scientific prose diagnostic tool built on **ProseShield v2.2** from our preprint (*Wang, 2026*). It provides:
-1. **Whole-Paper Structural AI-Risk Detection**: Lexicon-blind 12-channel sentence-rhythm & block-attention routing (`4–24` / `25–71` / `≥72` sentences) calibrated to **non-Anglophone-safe** `1%` and `5%` false-positive cutoffs across four length bins (`0/91` TOEFL essays flagged at both cutoffs).
-2. **Minimum-Applicable-Window High-AI Segment Localization**: Sliding-window scanning (`6 / 10 / 16 [default] / 24` sentences, or custom `≥ 4` sentences) through the full manuscript (no 160-sentence truncation), contiguous red/yellow span merging, independent section scoring, hybrid `CUSUM + 15-block ΔL1` authorship switch-point estimation, 32-step integrated gradients (IG) sentence attribution, and Unicode homoglyph obfuscation auditing (with scientific math notation exemption for symbols such as `Xτ`, `Δ¹C`, `km²`).
-3. **Three Ready-to-Use Interfaces**: Local **Web UI** (browser upload/paste + offline interactive HTML report), **Stdio MCP Server** (native tool calling for AI coding/writing agents), and **CLI** (`scan`, `batch`, `serve`, `mcp`). Supports `.pdf`, `.docx`, `.tex`, `.xml` (JATS/PMC), `.md`, `.txt`, and raw pasted text.
+**English** — `paper-ai-detector v2.0.0` upgrades `v1.0.0` (`ProseShield v2.2`) into a **Tri-Generation Offline CPU Diagnostic Suite** anchored by **`HoloCadence-1D v3.0`** as the **undisputed primary flagship engine** (`~0.12 s/paper` on CPU, `2.2 MB` total verified artifacts, **zero `scikit-learn` or `pickle` runtime dependencies**):
 
-**中文说明** — 基于我们最新预印本（*Wang, 2026*）中 **ProseShield v2.2** 词盲结构检测框架封装的纯本地 CPU 离线工具（单篇耗时约 **0.11 秒**，内置权重仅 **1.47 MB**，无需联网与 GPU）：
-1. **整篇论文结构性 AI 风险检测**：仅凭 12 通道一维句长节奏、分块自注意力与长度自适应路由对英文论文打分，配套四档**非英语母语者安全阈值**（`1%` / `5%` 假阳性率，91 篇非母语 TOEFL 作文误报为 `0/91`）。
-2. **最短适用长度的高 AI 率分段定位**：支持 `6 / 10 / 16（默认）/ 24` 句（或自定义 `≥ 4` 句硬底线）全篇滑窗扫描，自动合并连续高风险段落（红 = 超 `1%` 阈值，黄 = 超 `5%` 阈值），输出逐节独立评分、`CUSUM + 块距` 作者切换点、32 步积分梯度（IG）句级归因，以及 Unicode 同形字符混淆审查（豁免 `Xτ`、`Δ¹C`、`km²` 等常规科研数学符号）。
-3. **三种开箱即用形态**：**本地网页版（Web UI）**（拖拽上传论文/粘贴文本、在线阅读高亮并导出零外链离线 HTML 报告）、**智能体内置 MCP 工具服务端**（可直接接入各类支持 MCP 的科研写作 Agent）与 **命令行工具（CLI）**，兼容 `.pdf` / `.docx` / `.tex` / `.xml` / `.md` / `.txt`。
+1. **`HoloCadence-1D v3.0` (`--engine v30`, Default Flagship — 100% Open-Class Content-Lexicon Blind)**:
+   - Maps every token to a **`|Σ| = 48` stem-erased syntactic-prosodic symbol alphabet** paired with **12 pure intra-sentence cadence channels** (**zero** open-class content nouns, **zero** content verbs, **zero** adjectives, **zero** RLHF buzzword bags). Replacing open-class content words with RLHF buzzwords of matching length/morphology yields **exact `0.0` score drift**!
+   - Combines **C1–C3 manuscript sanitization** (stripping `Acknowledgments`, `Funding`, `Data Availability`, `Author Contributions`, `Competing Interests`, `Ethics`, and `Declaration of Generative AI` boilerplate sections; repairing PDF 2-column line-wrap hyphenation; equalizing Harvard `(Smith et al., 2020)` and Vancouver `[1–5]` citations) with **split-conformal genre thresholds** (`Empirical_Research`, `Review_Survey`, `ClinicalTrial_MetaAnalysis`, `BriefLetter_Communication`, `Perspective_Thematic`), cutting pre-2021 compiled 2-column arXiv PDF false positives from **`54.86%` (`v2.2`) → `5.56%` (`v2.3 OOF`) → `2.08%` (`0.69%` at the 1% cutoff)**!
+   - Integrates **rFFT spectral density + multi-scale Haar wavelet (`s = 2, 4`) changepoint flux** and sliding-window Nyquist-48 localizers to catch **buzzword-scrubbed single-section (25%) and two-section (50%) human–LLM hybrid manuscripts** (`56.00%` recall at `5%` pre-LLM FPR vs `6.50%` in `v2.2` and `4.38%` in `v2.3` — an **`8.6×` to `12.8×` improvement**).
+   - **Native End-to-End 15-Channel 32-Step Integrated Gradients**: Explains `HoloCadence-1D v3.0` predictions directly through `HoloCadenceV30Net`'s own 12 pure cadence channels + 3 sub-sentence symbolic clause phases (`clause_opening_phase`, `clause_body_phase`, `sentence_tail_closure_phase`), completely decoupled from legacy `v2.2` word-list features.
+2. **Optional Mountable Lexical Bag-of-Words Add-on (`--lexical-addon` & `--custom-lexicon`, Off by Default)**:
+   - Core structural scoring remains **100% content-lexicon blind by default**. When explicitly mounted (`--lexical-addon`, Web UI checkbox, or MCP `"lexical_addon": true`), attaches a 3-tier surface lexicon audit (**Tier-1 Post-2023 RLHF Excess Words**, **Tier-2 Formulaic EAP / Phrasebank Templates**, **Tier-3 User-Supplied Custom `.txt`/`.json` Word Bag**) and classifies manuscripts into a **2×2 Structure-vs-Lexicon Diagnostic Quadrant** (`OVERT_UNSCRUBBED_AI_PATTERN`, `STEALTH_LEXICON_SCRUBBED_AI_PATTERN`, `FORMULAIC_PHRASEBANK_HUMAN_PATTERN`, `HUMAN_CONSISTENT_BOTH`).
+3. **Zero-Pickle `ProseShield v2.3` (`--engine v23`) & Bit-Exact Legacy `ProseShield v2.2` (`--engine v22`)**:
+   - Bundles the `106,571`-paper debiased `v2.3` 250-tree GBDT calibrator as a dependency-free JSON evaluator (`proshield_v23_100k_calibrator.json`, `< 1e-15` parity vs `scikit-learn`) and preserves bit-identical `v2.2` backward reproducibility (`0.7989975984226928` on `examples/sample_parity.txt`).
+
+**中文说明** — `paper-ai-detector v2.0.0` 将初代 `ProseShield v2.2` 全面升级为以 **`HoloCadence-1D v3.0`** 为**默认主引擎**的三代纯 CPU 离线检测与分段定位套件（无需联网、无需 GPU、零 `scikit-learn`/`pickle` 运行时依赖，启动自动校验全部 `17` 项内置权重与校准表 SHA-256）：
+1. **默认主引擎 `HoloCadence-1D v3.0`（`--engine v30`，100% 开放词类词盲）**：采用 `|Σ|=48` 词干擦除句法-韵律符号瓶颈与 12 维纯句法节奏通道（**零名词表、零动词表、零 AI 高频词袋**），结合 **C1–C3 清洗管线**（自动剥离致谢/基金/数据可用性/作者贡献/利益冲突/AI 声明等套话章节、修复双栏 PDF 断词连字符、拉平 Harvard 与 Vancouver 引用格式）与 **5 大体裁分位数共形校准**，将 2021 年前 arXiv 双栏编译 PDF 假阳性率从 `54.86%` 降至 **`2.08%`**（`1%` 档仅 **`0.69%`**），同时依靠 **Haar 小波多尺度变点通量**在“零 AI 高频词”全文局部润色混合稿（25%/50% 章节拼接）上实现 **`56.00%`** 召回率（较 `v2.2`/`v2.3` 提升 **`8.6×–12.8×`**），并配备 **原生 15 通道（12 纯节奏通道 + 3 句内子句相位）32 步积分梯度归因**。
+2. **可额外挂载的词袋检测插件（`--lexical-addon` 与 `--custom-lexicon`，默认关闭）**：默认不挂载以保持核心打分绝对词盲；按需挂载后可同步审查 **Tier-1 RLHF 过剩词袋**（`delve`/`pivotal`/`tapestry` 等）、**Tier-2 学术套话短语库**与 **Tier-3 用户自定义 `.txt`/`.json` 词袋文件**，输出 **2×2「一维结构 × 表层词袋」四象限诊断**（精准区分“未洗词直出 AI”、“洗词隐身 AI”、“非母语/传统学术句库人类写作”与“双维度人类一致”）。
+3. **三代同包可复现**：内置 `106,571` 篇去偏校准的纯 JSON 树版 `ProseShield v2.3`（`--engine v23`）与位级精确兼容 `v1.0.0` 的 `ProseShield v2.2`（`--engine v22`），每次扫描同时在 `generation_scores` 中返回三代完整指标。
+
+---
+
+## Architecture & Strict Apple-to-Apple 5-Fold Out-of-Fold (`OOF`) Arena Benchmark / 模型架构与严格五折跨刊同场评测
+
+<p align="center">
+  <img src="assets/cover_architecture.png" alt="HoloCadence-1D v3.0 Full Symbolic-Spectral & Haar Wavelet Architecture Diagram" width="92%">
+</p>
+
+<p align="center">
+  <img src="assets/benchmark_century_1m.png" alt="1,065,777-Paper Century Manifold (1900–2026), Quasi-Causal ITS Velocity Breaks, Strict OOF Same-Arena Showdown, and N^-0.51 Scaling Law" width="92%">
+</p>
+
+<p align="center">
+  <em>Full standalone figures: <a href="assets/cover_architecture.pdf"><code>cover_architecture.pdf</code></a> (Architecture) &amp; <a href="assets/benchmark_century_1m.pdf"><code>benchmark_century_1m.pdf</code></a> (4-panel Century Manifold, Quasi-Causal ITS Breaks, Same-Arena OOF Showdown, and <code>N⁻⁰·⁵¹</code> Precision Scaling).</em>
+</p>
+
+All three generations were evaluated on **strict 5-fold out-of-journal holdouts** across `N = 23,987` same-arena manuscripts drawn from our `106,571`-paper debiased full-text & multi-LLM calibration corpus and contextualized against `1,065,777` historical articles (`1900–2026`, `12,833` journals, `29,444` `journal × genre × modality` fixed-effect cells):
+
+| Evaluation Arena (Strict 5-Fold Out-of-Journal OOF) | Cohort Size | `ProseShield v2.2` | `ProseShield v2.3` (True OOF) | **`HoloCadence-1D v3.0` (Flagship OOF)** |
+|---|---:|---:|---:|---:|
+| **Arena A1 · Pre-2021 2-Column Compiled arXiv PDF FPR (5% / 1% tier)** | `144` PDFs | `54.86% / 38.03%` | `5.56% / 4.23%` | **`2.08% / 0.69%`** |
+| **Arena A2 · Pre-LLM (`≤2022`) Full-Text JATS Specificity (1% tier FPR)** | `9,211` papers | `0.69%` | `1.15%` | **`0.85%`** (`0.50%` Empirical, `0.58%` Review) |
+| **Arena B · Strict Zero-Buzzword (`llm_hits = 0`) 5-Family Stealth LLM (AUROC / PR-AUC)** | `7,383` docs | `0.9061 / 0.9287` | `0.9532 / 0.9782` | **`0.9697 / 0.9875`** |
+| **Arena C1 · Zero-Buzzword Full-Text Hybrids (All 25% + 50% Splices: AUROC / Recall@5%FPR)** | `800` vs `9,211` | `0.5350 / 6.50%` | `0.4071 / 4.38%` | **`0.8509 / 56.00%` (`8.6×–12.8×`)** |
+| **Arena C2 · Hard 25% Single-Section Full-Text Polish (AUROC / Recall@5%FPR)** | `400` vs `9,211` | `0.6403 / 8.75%` | `0.3716 / 5.50%` | **`0.8352 / 53.00%`** |
+| **Arena C3 · 50% Two-Section Full-Text Splice (AUROC / Recall@5%FPR)** | `400` vs `9,211` | `0.4297 / 4.25%` | `0.4426 / 3.25%` | **`0.8666 / 59.00%`** |
+| **Arena D1 · Wild Post-2023 AI-Disclosed (Disclosure Stripped) vs Pre-LLM Full Texts (AUROC)** | `191` vs `9,211` | `0.6518` | `0.9330` | **`0.8872`** (`65.45%` flagged) |
+| **Arena D2 · Wild Post-2023 AI-Disclosed vs Explicit No-AI Declared Post-2023 (AUROC)** | `191` vs `25` | `0.5661` | `0.4739` | **`0.5464`** |
+
+### Nyquist Sentence-Budget Law for Syntactic Author Fingerprinting / 句法指纹奈奎斯特边界 (`W ≥ 24–50`)
+
+`HoloCadence-1D v3.0` projects an orthogonal 24-D syntactic author-group embedding `z_author` (`W_reg ⊥ W_auth`). Across `36` disjoint pre-LLM research-group profiles, cross-topic lexicon-blind verification obeys a strict **Nyquist sentence-budget threshold**:
+- **`W = 8` sentences (short abstracts)**: Verification AUROC = **`0.6029`** (insufficient multi-sentence prosodic cycles).
+- **`W = 24` sentences (extended section)**: Verification AUROC = **`0.8450`**.
+- **`W = 50` sentences (full-text horizon)**: Verification AUROC = **`0.9080`**.
+
+To prevent misuse on short abstracts, `paper-ai-detector v2.0.0` strictly enforces `nyquist_fingerprint_eligible = (n_sents >= 24)` and returns `syntactic_fingerprint_z_author = null` whenever `n_sents < 24`.
 
 ---
 
 ## Installation / 安装
 
-Requires Python `3.10+` (CPU-only PyTorch is sufficient):
+Requires Python `3.10+` (CPU-only PyTorch; **no `scikit-learn` or GPU required**):
 
 ```bash
 git clone https://github.com/chengqing198-lang/paper-ai-detector.git
@@ -41,13 +87,13 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-> All frozen weights and calibration tables (`15` files, `1.47 MB`) are bundled under `artifacts/` and automatically verified via SHA-256 at startup.
+> All `17` frozen weights, JSON GBDT trees, and conformal calibration tables (`2.2 MB`) live under `artifacts/` and pass SHA-256 verification (`ARTIFACTS_SHA256.json`) at startup.
 
 ---
 
 ## 1. Local Web UI / 本地网页版
 
-Start the offline local server (binds to `127.0.0.1:8765`, zero remote assets, in-memory upload handling):
+Launch the offline local dashboard (`127.0.0.1:8765`, zero external requests, in-memory upload handling):
 
 ```bash
 # Windows: double-click launch_web.bat, or run:
@@ -57,19 +103,39 @@ python -B -m paper_ai_detector serve --host 127.0.0.1 --port 8765
 ./launch_web.sh
 ```
 
-Open **http://127.0.0.1:8765/** in your browser to upload a paper (`.pdf`, `.docx`, `.tex`, `.xml`, `.md`, `.txt`) or paste English text, pick a discipline (`EcoEnv`, `BioMed`, `PhysEng`, `CompAI`, `EarthHydro`, `EconSoc`) and localization window, inspect the interactive SVG risk profile & highlighted reader, and download a standalone offline HTML or JSON report.
+Open **http://127.0.0.1:8765/** to upload `.pdf`, `.docx`, `.xml`, `.tex`, `.md`, or `.txt` files (or paste text), choose **Engine** (`v30` Flagship / `v30_fusion` / `v23` / `v22`), **Genre** (`Auto-Detect` or any of the 5 canonical genres), **Discipline**, **Window Preset**, and optionally toggle **Mount Lexical Bag-of-Words Add-on**.
 
-Sample offline interactive HTML reports bundled in this repo:
-- [examples/sample_report_hybrid_demo.html](examples/sample_report_hybrid_demo.html) — Known-source 40-sentence hybrid (sentences `1–20` synthetic, `21–40` human arXiv: flags `20/20` synthetic and `0/20` human at `min_reliable`).
-- [examples/sample_report_paper7_v26.html](examples/sample_report_paper7_v26.html) — Full 234-sentence preprint PDF scan (`0/234` red sentences at the `1%` cutoff).
+Bundled v2.0.0 interactive HTML reports:
+- [examples/sample_report_hybrid_demo.html](examples/sample_report_hybrid_demo.html) — Known-source 40-sentence hybrid (`1–20` synthetic, `21–40` human arXiv): `HoloCadence-1D v3.0` raises `Hybrid Section Splice Alert` and its native Haar wavelet localizer pinpoints the exact switch boundary **`after_sentence = 20`** (`0` sentence error).
+- [examples/sample_report_paper7_v26.html](examples/sample_report_paper7_v26.html) — Full preprint manuscript scan (`HUMAN_CONSISTENT`, `0.0%` red sentences at the `1%` cutoff, boilerplate back-matter automatically stripped).
 
 ---
 
-## 2. Agent MCP Tool Integration / 智能体 MCP 工具调用
+## 2. Command-Line Interface & Mountable Lexical Add-on / 命令行与可挂载词袋插件
 
-`paper_ai_detector/mcp_server.py` implements a zero-dependency newline-delimited **JSON-RPC 2.0 Stdio MCP Server** (lazy-loads PyTorch on first tool call; cold handshake **< 80 ms**).
+```bash
+# 1. Default flagship scan (HoloCadence-1D v3.0, 100% content-lexicon blind, auto-detected genre)
+python -B -m paper_ai_detector scan path/to/paper.pdf --json-out out/scan.json --html-out out/report.html
 
-Add the following entry to your MCP client configuration (see [mcp_config.example.json](mcp_config.example.json); replace the paths with your local Python interpreter and clone path):
+# 2. Mount the optional Lexical Bag-of-Words Add-on (Tier-1 RLHF buzzwords + Tier-2 EAP templates + 2x2 quadrant)
+python -B -m paper_ai_detector scan path/to/paper.pdf --lexical-addon --html-out out/report_with_lexicon.html
+
+# 3. Mount a custom user word/phrase bag (.txt one phrase per line, or .json list/object)
+python -B -m paper_ai_detector scan path/to/draft.docx --custom-lexicon path/to/my_watchlist.txt --json-out out/custom_lex.json
+
+# 4. Explicit genre or historical engine selection (v30 / v30_fusion / v23 / v22)
+python -B -m paper_ai_detector scan path/to/review.pdf --engine v30 --genre Review_Survey --discipline EcoEnv
+python -B -m paper_ai_detector scan examples/sample_parity.txt --engine v22
+
+# 5. Recursive batch folder scan with CSV/JSON summary and per-paper offline HTML reports
+python -B -m paper_ai_detector batch path/to/manuscripts_dir --out-dir out/batch --lexical-addon --html
+```
+
+---
+
+## 3. Agent MCP Tool Integration / 智能体 MCP 工具服务端
+
+`paper_ai_detector/mcp_server.py` provides a zero-dependency newline-delimited **JSON-RPC 2.0 Stdio MCP Server** (`serverInfo.version = "2.0.0"`, cold handshake `< 80 ms`). Configure your MCP client (see [mcp_config.example.json](mcp_config.example.json)):
 
 ```json
 {
@@ -91,59 +157,18 @@ Add the following entry to your MCP client configuration (see [mcp_config.exampl
 }
 ```
 
-### Exposed MCP Tools / 暴露的 4 个内置工具
-
-| MCP Tool | Function / 功能说明 |
-|---|---|
-| `scan_paper_ai_risk` | Whole-paper `ProseShield v2.2` risk score, length-bin `1%/5%` cutoffs, rhythm profile, homoglyph audit, section scores, switch-point, Top-5 IG sentences, ranked flagged spans, and optional offline HTML/JSON export. |
-| `localize_high_ai_segments` | Targeted rewrite localizer returning only flagged high-AI passages with 1-based sentence & paragraph ranges, excerpts, IG driving sentences, and deterministic prose-rhythm revision hints. |
-| `compare_revision_ai_risk` | Before-vs-after revision verifier under identical settings: reports risk/coverage/rhythm deltas, `IMPROVED` / `MIXED` / `UNCHANGED` / `REGRESSED` verdict, and over-polishing warnings. |
-| `batch_scan_papers` | Recursively scan a folder of manuscripts on CPU, ranked by structural risk, with optional `batch_summary.json` and per-paper offline HTML export. |
+All 4 MCP tools (`scan_paper_ai_risk`, `localize_high_ai_segments`, `compare_revision_ai_risk`, `batch_scan_papers`) accept `engine_mode` (`"v30"` default, `"v30_fusion"`, `"v23"`, `"v22"`), `genre` (`"auto"` default or explicit genre), `lexical_addon` (`false` default), and `custom_lexicon_path`, returning `generation_scores`, `hybrid_splice_alert`, native 15-channel `integrated_gradients_top5`, Haar wavelet `switch_points_summary`, and `lexical_addon`.
 
 ---
 
-## 3. Command-Line Interface / 命令行用法
+## Responsible Use & Scope / 使用边界与负责任声明
 
-```bash
-# Single manuscript scan with default minimum-reliable window (16 sents / stride 4)
-python -B -m paper_ai_detector scan path/to/paper.pdf --discipline CompAI --window-mode min_reliable --json-out out/scan.json --html-out out/report.html
-
-# Custom short window (e.g., 8 sentences, stride 2; statistical floor >= 4 sentences)
-python -B -m paper_ai_detector scan path/to/draft.docx --window-sents 8 --stride 2 --html-out out/custom.html
-
-# Recursive batch scan with offline HTML reports
-python -B -m paper_ai_detector batch path/to/papers_dir --out-dir out/batch --window-mode fine --html
-
-# Launch stdio MCP server via CLI subcommand
-python -B -m paper_ai_detector mcp
-```
+- Validated for **English** scientific prose (`≥ 4` narrative sentences for risk triage; `≥ 24` narrative sentences required for `z_author` syntactic fingerprinting). PDF files require a selectable text layer.
+- Structural cadence probabilities and wavelet splice alerts serve as **quantitative editorial triage signals**, never as standalone proof of authorship misconduct. Always combine automated diagnostics with transparent editorial review.
 
 ---
 
-## Window Calibration & Empirical Localization / 窗口校准与实测表现
-
-Hard statistical calibration floor is **`4` sentences** (`< 4` sentences returns `INSUFFICIENT_LENGTH`). Evaluated on `90` CPU-benchmarked documents (`30` pre-2022 human STEM arXiv papers, `30` Cosmopedia synthetic textbook passages, `30` equal-length hybrids; whole-document ROC-AUC **`0.951`**, `0/30` human false positives at both cutoffs, hybrid switch-point MAE **`2.73` sentences**):
-
-| Preset | Window / Stride | Frozen Cutoff Bin | Audited Paired AUC (`v2.2`) | Localization Sentence AUC | Precision / Recall @ 1% | Precision / Recall @ 5% | Human Coverage (1% / 5%) | CPU (s/paper) |
-|---|---:|---|---:|---:|---|---|---:|---:|
-| `floor` | `6 / 2` | `4–15` | `0.789` | `0.863` | `0.997 / 0.147` | `0.974 / 0.297` | `0.0% / 0.9%` | `0.156` |
-| `fine` | `10 / 3` | `4–15` | `0.829` | `0.887` | `0.980 / 0.334` | `0.946 / 0.459` | `0.7% / 2.3%` | `0.119` |
-| **`min_reliable` (default)** | **`16 / 4`** | **`16–31`** | **`0.847`** | **`0.901`** | **`0.996 / 0.246`** | **`0.918 / 0.435`** | **`0.0% / 3.1%`** | **`0.107`** |
-| `section` | `24 / 6` | `16–31` | `0.862` | `0.903` | `0.969 / 0.337` | `0.924 / 0.544` | `0.0% / 1.5%` | `0.106` |
-
-### Scope & Responsible Use / 使用边界与负责任声明
-- Validated for **English** scientific and expository prose; PDF files require a selectable text layer (run OCR first on image-only scans).
-- Whole-document probabilities and flagged window coverage quantify **structural cadence risk**, not literal "% AI-authored words" or standalone proof of academic misconduct. Always pair automated triage with domain-expert editorial judgment.
-
----
-
-## Technical Source & Citation / 技术来源与引用
-
-This tool packages the frozen **ProseShield v2.2** lexicon-blind detector, length-adaptive router, non-Anglophone-safe length-bin cutoffs, and hybrid switch-point localizer introduced in our preprint:
-
-> **Preprint (`v2.6`)**: Wang, C. (2026). *How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose* (Version v2.6). Zenodo. https://doi.org/10.5281/zenodo.24917410 (Latest version Concept DOI: https://doi.org/10.5281/zenodo.24832556)
->
-> **Data & Replication Archive (`v1.4.0`)**: Wang, C. (2026). *Replication package for "How LLM writing differs from human writing: One-dimensional structural detection and the post-generative-AI shift in scientific prose"* (Version v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.24918040 (Concept DOI: https://doi.org/10.5281/zenodo.24833680; Source: https://github.com/chengqing198-lang/scientific-prose-rhythm-replication)
+## Citation & License / 引用与开源协议
 
 ```bibtex
 @misc{wang2026proseshield,
@@ -158,6 +183,4 @@ This tool packages the frozen **ProseShield v2.2** lexicon-blind detector, lengt
 }
 ```
 
-## License / 开源协议
-
-Code in this repository is released under the [MIT License](LICENSE). Bundled model weights and calibration profiles originate from the companion CC-BY / open replication archive (`10.5281/zenodo.24918040`).
+Released under the [MIT License](LICENSE). Companion replication archive: https://doi.org/10.5281/zenodo.24918040.
