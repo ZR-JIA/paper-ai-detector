@@ -1,9 +1,10 @@
-"""Offline scientific prose analysis."""
+"""Offline scientific prose analysis (HoloCadence-1D v3.0 + ProseShield v2.3 / v2.2)."""
 import os
 from pathlib import Path
+
+__version__ = "2.0.0"
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = ROOT / "artifacts"
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
-

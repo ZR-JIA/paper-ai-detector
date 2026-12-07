@@ -1,4 +1,4 @@
-"""Local newline-delimited MCP transport and detector tool adapters."""
+"""Local newline-delimited MCP transport and detector tool adapters (v2.0.0)."""
 
 from contextlib import redirect_stdout
 import json
@@ -13,15 +13,24 @@ if not __package__:
         sys.path.insert(0, str(ROOT))
     __package__ = "paper_ai_detector"
 
-# Apply the same CPU environment as the package entry point in direct-script mode.
-from . import ROOT
+from . import ROOT, __version__
 
 VERSIONS = ("2024-11-05", "2025-03-26", "2025-06-18")
 DISCIPLINES = ("EcoEnv", "BioMed", "PhysEng", "CompAI", "EarthHydro", "EconSoc")
 WINDOW_MODES = ("floor", "fine", "min_reliable", "section")
+ENGINE_MODES = ("v30", "v30_fusion", "v23", "v22")
+GENRES = (
+    "auto",
+    "Empirical_Research",
+    "Review_Survey",
+    "ClinicalTrial_MetaAnalysis",
+    "BriefLetter_Communication",
+    "Perspective_Thematic",
+)
 INTERPRETATION = (
-    "Scores describe structural signals in English scientific prose. "
-    "Authorship and the amount of AI editing require independent evidence."
+    "Scores describe 1D syntactic-prosodic structural signals in English scientific prose "
+    "(100% open-class content-lexicon blind unless lexical_addon is explicitly mounted). "
+    "Authorship and the extent of AI editing require independent editorial evidence."
 )
 
 
@@ -36,8 +45,11 @@ def integer(minimum, description, maximum=None, default=None):
     return schema
 
 
-def string(description):
-    return {"type": "string", "description": description}
+def string(description, default=None):
+    schema = {"type": "string", "description": description}
+    if default is not None:
+        schema["default"] = default
+    return schema
 
 
 def boolean(description, default=False):
@@ -45,10 +57,32 @@ def boolean(description, default=False):
 
 
 SCAN_OPTIONS = {
+    "engine_mode": choice(
+        ENGINE_MODES,
+        "v30",
+        "Scoring engine: v30 (HoloCadence-1D v3.0 content-lexicon-blind flagship, default), v30_fusion, v23 (ProseShield v2.3 100k genre-calibrated residual), or v22 (ProseShield v2.2 legacy parity).",
+    ),
+    "genre": choice(
+        GENRES,
+        "auto",
+        "Structural manuscript genre for split-conformal 1%/5% pre-LLM false-positive calibration (auto-detected by default).",
+    ),
     "discipline": choice(DISCIPLINES, "CompAI", "Discipline corridor for Mahalanobis rhythm distance."),
-    "window_mode": choice(WINDOW_MODES, "min_reliable", "Sliding-window localization preset: floor (6/2), fine (10/3), min_reliable (16/4), or section (24/6)."),
+    "window_mode": choice(
+        WINDOW_MODES,
+        "min_reliable",
+        "Sliding-window localization preset: floor (6/2), fine (10/3), min_reliable (16/4), or section (24/6).",
+    ),
     "window_sents": integer(4, "Optional custom sliding-window width in sentences (>= 4), overriding window_mode width."),
     "stride": integer(1, "Optional custom sliding-window stride in sentences (1..window_sents)."),
+    "lexical_addon": boolean(
+        "Mount optional bag-of-words RLHF excess-lexicon & formulaic-phrase audit alongside lexicon-blind structural scoring (default false).",
+        False,
+    ),
+    "custom_lexicon_path": string(
+        "Optional file path to a user-supplied .txt (one word/phrase per line) or .json custom word-bag file (automatically mounts lexical_addon).",
+        "",
+    ),
 }
 
 TOOL_PAIRS = {}
@@ -72,40 +106,63 @@ PAPER = ("file_path", "text")
 BEFORE = ("before_path", "before_text")
 AFTER = ("after_path", "after_text")
 TOOLS = [
-    tool("scan_paper_ai_risk", "Run ProseShield v2.2 whole-paper structural AI-risk scoring and minimum-applicable-window high-AI segment localization on an English scientific manuscript file (.pdf/.docx/.tex/.xml/.md/.txt) or raw text (>= 4 narrative sentences).", {
-        "file_path": string("Absolute path to a manuscript file (.pdf, .docx, .tex, .xml, .md, .txt). Provide either file_path or text."),
-        "text": string("Raw English manuscript text (>= 4 narrative sentences). Provide either file_path or text."),
-        "html_out": string("Optional file path to save a self-contained offline interactive HTML report."),
-        "json_out": string("Optional file path to save the complete raw scan JSON receipt."),
-        "include_all_sentences": boolean("Include full per-sentence and per-window arrays (default false for compact output)."),
-        "max_segments": integer(1, "Maximum number of ranked flagged segments to return (1..100).", 100, 12),
-    }, pairs=(PAPER,)),
-    tool("localize_high_ai_segments", "Pinpoint the shortest high-AI-risk passages (default 16-sentence min_reliable window; supports 10-sentence fine, 6-sentence floor, or custom >= 4 sentences) with paragraph/sentence coordinates, text excerpts, and targeted prose-rhythm revision hints.", {
-        "file_path": string("Absolute path to a manuscript file (.pdf, .docx, .tex, .xml, .md, .txt). Provide either file_path or text."),
-        "text": string("Raw English manuscript text (>= 4 narrative sentences). Provide either file_path or text."),
-        "html_out": string("Optional file path to save a self-contained offline interactive HTML report."),
-        "tier_filter": choice(("all_flagged", "high_1pct_only"), "all_flagged", "Return all segments above 5% cutoff (all_flagged) or strictly above 1% cutoff (high_1pct_only)."),
-        "max_segments": integer(1, "Maximum number of ranked flagged segments to return (1..100).", 100, 15),
-    }, pairs=(PAPER,)),
-    tool("compare_revision_ai_risk", "Compare a scientific manuscript draft before and after targeted de-AI/rhythm revision under identical ProseShield v2.2 settings, reporting exact risk and cadence deltas plus over-polishing warnings.", {
-        "before_path": string("Absolute path to the pre-revision manuscript file. Provide either before_path or before_text."),
-        "before_text": string("Raw pre-revision English manuscript text. Provide either before_path or before_text."),
-        "after_path": string("Absolute path to the post-revision manuscript file. Provide either after_path or after_text."),
-        "after_text": string("Raw post-revision English manuscript text. Provide either after_path or after_text."),
-        "after_html_out": string("Optional file path to export an offline HTML report for the revised (after) draft."),
-    }, pairs=(BEFORE, AFTER)),
-    tool("batch_scan_papers", "Recursively scan a directory of English scientific manuscripts (.pdf/.docx/.tex/.xml/.md/.txt) on CPU, returning a risk-ranked summary and optionally exporting batch_summary.json and per-paper HTML reports.", {
-        "input_dir": string("Directory path containing manuscript files to scan recursively."),
-        "out_dir": string("Optional output directory to save batch_summary.json and optional per-paper HTML reports."),
-        "export_html": boolean("Export an offline HTML report per paper when out_dir is provided."),
-        "max_files": integer(1, "Maximum number of files to scan in one batch call (1..500).", 500, 50),
-    }, required=("input_dir",)),
+    tool(
+        "scan_paper_ai_risk",
+        "Run HoloCadence-1D v3.0 (default) or ProseShield v2.3/v2.2 whole-paper structural AI-risk scoring, genre-conformal calibration, Haar wavelet hybrid splice detection, native 15-channel IG attribution, and optional mountable lexical bag-of-words auditing on an English scientific manuscript (.pdf/.docx/.tex/.xml/.md/.txt) or raw text (>= 4 narrative sentences).",
+        {
+            "file_path": string("Absolute path to a manuscript file (.pdf, .docx, .tex, .xml, .md, .txt). Provide either file_path or text."),
+            "text": string("Raw English manuscript text (>= 4 narrative sentences). Provide either file_path or text."),
+            "html_out": string("Optional file path to save a self-contained offline interactive HTML report."),
+            "json_out": string("Optional file path to save the complete raw scan JSON receipt."),
+            "include_all_sentences": boolean("Include full per-sentence and per-window arrays (default false for compact output)."),
+            "max_segments": integer(1, "Maximum number of ranked flagged segments to return (1..100).", 100, 12),
+        },
+        pairs=(PAPER,),
+    ),
+    tool(
+        "localize_high_ai_segments",
+        "Pinpoint the shortest high-AI-risk or hybrid-spliced passages (default 16-sentence min_reliable window; supports 10-sentence fine, 6-sentence floor, or custom >= 4 sentences) with paragraph/sentence coordinates, text excerpts, and native content-lexicon-blind prose-cadence revision hints.",
+        {
+            "file_path": string("Absolute path to a manuscript file (.pdf, .docx, .tex, .xml, .md, .txt). Provide either file_path or text."),
+            "text": string("Raw English manuscript text (>= 4 narrative sentences). Provide either file_path or text."),
+            "html_out": string("Optional file path to save a self-contained offline interactive HTML report."),
+            "tier_filter": choice(
+                ("all_flagged", "high_1pct_only"),
+                "all_flagged",
+                "Return all segments above 5% cutoff (all_flagged) or strictly above 1% cutoff (high_1pct_only).",
+            ),
+            "max_segments": integer(1, "Maximum number of ranked flagged segments to return (1..100).", 100, 15),
+        },
+        pairs=(PAPER,),
+    ),
+    tool(
+        "compare_revision_ai_risk",
+        "Compare a scientific manuscript draft before and after targeted de-AI/cadence revision under identical HoloCadence-1D v3.0 / ProseShield settings, reporting exact risk and cadence deltas plus over-polishing warnings.",
+        {
+            "before_path": string("Absolute path to the pre-revision manuscript file. Provide either before_path or before_text."),
+            "before_text": string("Raw pre-revision English manuscript text. Provide either before_path or before_text."),
+            "after_path": string("Absolute path to the post-revision manuscript file. Provide either after_path or after_text."),
+            "after_text": string("Raw post-revision English manuscript text. Provide either after_path or after_text."),
+            "after_html_out": string("Optional file path to export an offline HTML report for the revised (after) draft."),
+        },
+        pairs=(BEFORE, AFTER),
+    ),
+    tool(
+        "batch_scan_papers",
+        "Recursively scan a directory of English scientific manuscripts (.pdf/.docx/.tex/.xml/.md/.txt) on CPU, returning a risk-ranked summary and optionally exporting batch_summary.json and per-paper HTML reports.",
+        {
+            "input_dir": string("Directory path containing manuscript files to scan recursively."),
+            "out_dir": string("Optional output directory to save batch_summary.json and optional per-paper HTML reports."),
+            "export_html": boolean("Export an offline HTML report per paper when out_dir is provided."),
+            "max_files": integer(1, "Maximum number of files to scan in one batch call (1..500).", 500, 50),
+        },
+        required=("input_dir",),
+    ),
 ]
 
 
 def encode(value):
     text = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-    # Escape lone surrogates from incoming JSON while preserving valid Unicode.
     return text.encode("utf-8", errors="backslashreplace").decode("utf-8")
 
 
@@ -147,8 +204,9 @@ def output_path(value, inputs):
         return None
     supplied = Path(value)
     target = supplied.resolve()
-    if target in inputs or (target.is_file() and any(
-            source.is_file() and target.samefile(source) for source in inputs)):
+    if target in inputs or (
+        target.is_file() and any(source.is_file() and target.samefile(source) for source in inputs)
+    ):
         raise ValueError(f"Output would overwrite an input paper: {target}")
     return target
 
@@ -168,24 +226,50 @@ def selected(source, keys):
     return {key: source[key] for key in keys}
 
 
-WINDOW_CONFIG = ("window_mode", "requested_window_sents", "window_sents", "stride",
-                 "length_bin", "audited_prefix_auc", "threshold_1pct_fpr", "threshold_5pct_fpr")
+WINDOW_CONFIG = (
+    "window_mode",
+    "requested_window_sents",
+    "window_sents",
+    "stride",
+    "length_bin",
+    "audited_prefix_auc",
+    "threshold_1pct_fpr",
+    "threshold_5pct_fpr",
+)
 COVERAGE = ("ai_flagged_sentence_rate_1pct", "ai_flagged_sentence_rate_5pct")
-RHYTHM_METRICS = ("sent_len_iqr", "medium_20_32_share", "monotone_run3_rate",
-                  "paragraph_dag_sink_grounding", "hollow_ending_rate")
+RHYTHM_METRICS = (
+    "sent_len_iqr",
+    "medium_20_32_share",
+    "monotone_run3_rate",
+    "paragraph_dag_sink_grounding",
+    "hollow_ending_rate",
+)
 
 
 def ranked_segments(localization, tier=None):
-    return sorted((segment for segment in localization["segments"]
-                   if tier is None or segment["risk_tier"] == tier),
-                  key=lambda segment: (-segment["peak_ai_prob"], segment["sent_start"]))
+    return sorted(
+        (segment for segment in localization["segments"] if tier is None or segment["risk_tier"] == tier),
+        key=lambda segment: (-segment["peak_ai_prob"], segment["sent_start"]),
+    )
 
 
 def document_summary(result, high_tier):
     doc, loc = result["document_level"], result["segment_localization"]
     return {
-        **selected(result, ("source", "n_sentences")),
-        **selected(doc, ("status", "routed_ai_prob", "risk_tier", "rhythm_profile", "homoglyph_audit")),
+        **selected(result, ("source", "engine_mode", "genre", "model", "n_sentences")),
+        **selected(
+            doc,
+            (
+                "status",
+                "routed_ai_prob",
+                "risk_tier",
+                "hybrid_splice_alert",
+                "generation_scores",
+                "lexical_addon",
+                "rhythm_profile",
+                "homoglyph_audit",
+            ),
+        ),
         **selected(loc, COVERAGE),
         "high_risk_segments": sum(segment["risk_tier"] == high_tier for segment in loc["segments"]),
         "total_flagged_segments": len(loc["segments"]),
@@ -209,25 +293,31 @@ def scan_paper(args, scan_paper_input, report_html, high_tier):
     html = output_path(args.get("html_out"), inputs)
     report = output_path(args.get("json_out"), inputs)
     if html is not None and report is not None and (
-            html == report or (html.is_file() and report.is_file() and html.samefile(report))):
+        html == report or (html.is_file() and report.is_file() and html.samefile(report))
+    ):
         raise ValueError("html_out and json_out must be different files")
     result = scan_paper_input(source, args.get("text"))
+    doc = result["document_level"]
     loc = result["segment_localization"]
     segments = ranked_segments(loc)
     switches = loc["switch_points"]
     payload = {
-        **selected(result, ("source", "discipline", "model", "n_sentences", "document_level")),
+        **selected(result, ("source", "version", "discipline", "engine_mode", "genre", "model", "n_sentences", "document_level")),
+        "generation_scores": doc["generation_scores"],
+        "hybrid_splice_alert": doc["hybrid_splice_alert"],
+        "lexical_addon": doc["lexical_addon"],
         "localization_summary": {
             **selected(loc, (*WINDOW_CONFIG, *COVERAGE)),
             "n_windows": len(loc["windows"]),
             "n_flagged_segments": len(segments),
             "n_high_risk_segments": sum(segment["risk_tier"] == high_tier for segment in segments),
         },
-        "flagged_segments": segments[:args["max_segments"]],
+        "flagged_segments": segments[: args["max_segments"]],
         "section_scores": loc["section_scores"],
         "switch_points_summary": {
             key: selected(point, ("normalized_location", "after_sentence"))
-            for key, point in (switches or {}).items() if key != "delta_l1"
+            for key, point in (switches or {}).items()
+            if isinstance(point, dict) and "after_sentence" in point
         },
         "integrated_gradients_top5": loc["integrated_gradients_top5"],
         "saved_files": {},
@@ -247,6 +337,7 @@ def localize_paper(args, scan_paper_input, report_html, high_tier):
     source = input_path(args, "file_path")
     html = output_path(args.get("html_out"), [source] if source is not None else [])
     result = scan_paper_input(source, args.get("text"))
+    doc = result["document_level"]
     loc = result["segment_localization"]
     summary = document_summary(result, high_tier)
     alerts = rhythm_alerts(summary["rhythm_profile"])
@@ -254,12 +345,18 @@ def localize_paper(args, scan_paper_input, report_html, high_tier):
     tier = high_tier if args["tier_filter"] == "high_1pct_only" else None
     matches = ranked_segments(loc, tier)
     segments = []
-    for segment in matches[:args["max_segments"]]:
-        advice = [f"Sentence {row['sentence_idx']} ({row['dominant_channel']}): {row['explanation']}"
-                  for row in top if segment["sent_start"] <= row["sentence_idx"] <= segment["sent_end"]]
+    for segment in matches[: args["max_segments"]]:
+        advice = [
+            f"Sentence {row['sentence_idx']} ({row['dominant_channel']}): {row['explanation']}"
+            for row in top
+            if segment["sent_start"] <= row["sentence_idx"] <= segment["sent_end"]
+        ]
         segments.append(dict(segment, revision_hints=[*alerts, *advice]))
     return {
-        **selected(result, ("source", "discipline")),
+        **selected(result, ("source", "discipline", "engine_mode", "genre", "model")),
+        "generation_scores": doc["generation_scores"],
+        "hybrid_splice_alert": doc["hybrid_splice_alert"],
+        "lexical_addon": doc["lexical_addon"],
         "window_config": selected(loc, WINDOW_CONFIG),
         "document_summary": summary,
         "rhythm_alerts": alerts,
@@ -278,8 +375,7 @@ def difference(before, after):
 def revision_verdict(before, after, deltas):
     if before["status"] != "OK" or after["status"] != "OK":
         return "INSUFFICIENT_LENGTH"
-    changes = selected(deltas, ("delta_routed_ai_prob", "delta_flagged_1pct_rate",
-                               "delta_flagged_5pct_rate")).values()
+    changes = selected(deltas, ("delta_routed_ai_prob", "delta_flagged_1pct_rate", "delta_flagged_5pct_rate")).values()
     improved = any(delta <= -0.02 for delta in changes)
     regressed = any(delta >= 0.02 for delta in changes)
     if improved and regressed:
@@ -314,13 +410,16 @@ def compare_papers(args, scan_paper_input, report_html, high_tier):
     before = document_summary(scan_paper_input(before_path, args.get("before_text")), high_tier)
     result = scan_paper_input(after_path, args.get("after_text"))
     after = document_summary(result, high_tier)
-    keys = {"routed_ai_prob": "routed_ai_prob", "flagged_1pct_rate": COVERAGE[0],
-            "flagged_5pct_rate": COVERAGE[1], "high_risk_segments": "high_risk_segments",
-            "total_flagged_segments": "total_flagged_segments"}
+    keys = {
+        "routed_ai_prob": "routed_ai_prob",
+        "flagged_1pct_rate": COVERAGE[0],
+        "flagged_5pct_rate": COVERAGE[1],
+        "high_risk_segments": "high_risk_segments",
+        "total_flagged_segments": "total_flagged_segments",
+    }
     deltas = {f"delta_{key}": difference(before[field], after[field]) for key, field in keys.items()}
     before_rhythm, after_rhythm = before["rhythm_profile"], after["rhythm_profile"]
-    deltas.update({f"delta_{key}": difference(before_rhythm[key], after_rhythm[key])
-                   for key in RHYTHM_METRICS})
+    deltas.update({f"delta_{key}": difference(before_rhythm[key], after_rhythm[key]) for key in RHYTHM_METRICS})
     return {
         "verdict": revision_verdict(before, after, deltas),
         "before_summary": before,
@@ -338,9 +437,8 @@ def batch_scan(args, scan_paper_input, report_html, formats):
     if not directory.is_dir():
         raise ValueError("Input directory does not exist")
     out = output_path(args.get("out_dir"), [directory])
-    files = sorted(path for path in directory.rglob("*")
-                   if path.suffix.lower() in formats and path.is_file())
-    chosen = files[:args["max_files"]]
+    files = sorted(path for path in directory.rglob("*") if path.suffix.lower() in formats and path.is_file())
+    chosen = files[: args["max_files"]]
     summary = None
     reports = {}
     if out is not None:
@@ -349,8 +447,7 @@ def batch_scan(args, scan_paper_input, report_html, formats):
         if args["export_html"]:
             for path in chosen:
                 relative = path.relative_to(directory)
-                reports[path] = output_path(out / "reports" / relative.parent /
-                                            (relative.name + ".html"), inputs)
+                reports[path] = output_path(out / "reports" / relative.parent / (relative.name + ".html"), inputs)
     papers, saved = [], []
     for path in chosen:
         row = {"file": path.relative_to(directory).as_posix()}
@@ -358,16 +455,29 @@ def batch_scan(args, scan_paper_input, report_html, formats):
             result = scan_paper_input(path)
             if path in reports:
                 saved.append(write_output(reports[path], report_html(result)))
-            row.update(selected(result["document_level"], ("status", "routed_ai_prob", "risk_tier")))
+            doc = result["document_level"]
+            row.update(selected(doc, ("status", "routed_ai_prob", "risk_tier", "hybrid_splice_alert")))
+            row["harmonized_genre"] = doc["generation_scores"]["harmonized_genre"]
+            row["v30_holocadence_prob"] = doc["generation_scores"]["v30_holocadence_prob"]
+            row["v23_calibrated_prob"] = doc["generation_scores"]["v23_calibrated_prob"]
+            if doc["lexical_addon"].get("mounted"):
+                row["diagnostic_quadrant"] = doc["lexical_addon"]["diagnostic_quadrant"]
             row.update(selected(result["segment_localization"], COVERAGE))
         except Exception as exc:
             row.update(status="ERROR", error=str(exc), routed_ai_prob=None)
         papers.append(row)
-    papers.sort(key=lambda row: (row["status"] == "ERROR", row["routed_ai_prob"] is None,
-                                 -(row["routed_ai_prob"] or 0), row["file"]))
+    papers.sort(
+        key=lambda row: (
+            row["status"] == "ERROR",
+            row["routed_ai_prob"] is None,
+            -(row["routed_ai_prob"] or 0),
+            row["file"],
+        )
+    )
     n_errors = sum(row["status"] == "ERROR" for row in papers)
     payload = {
         "input_dir": str(directory),
+        "engine_mode": args["engine_mode"],
         "n_files_discovered": len(files),
         "n_files_scanned": len(chosen),
         "n_errors": n_errors,
@@ -397,7 +507,13 @@ def call_tool(params):
             from .ingest import FORMATS, from_text, read_document
 
             options = {key: args[key] for key in SCAN_OPTIONS if key in args}
-            check_options(options["window_mode"], options.get("window_sents"), options.get("stride"))
+            check_options(
+                options["window_mode"],
+                options.get("window_sents"),
+                options.get("stride"),
+                engine_mode=options["engine_mode"],
+                genre=options["genre"],
+            )
 
             def scan_input(path, text=None):
                 return scan(read_document(path) if path is not None else from_text(text), **options)
@@ -440,8 +556,8 @@ def respond(request):
         result = {
             "protocolVersion": version if version in VERSIONS else "2025-03-26",
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "paper_ai_detector", "version": "1.0.0"},
-            "instructions": "Scan English scientific prose, inspect flagged spans, or compare drafts locally.",
+            "serverInfo": {"name": "paper_ai_detector", "version": __version__},
+            "instructions": "Scan English scientific prose with HoloCadence-1D v3.0 (content-lexicon-blind 1D cadence & Haar hybrid localizer), inspect flagged spans, or optionally mount lexical bag-of-words auditing.",
         }
     elif method == "tools/call":
         result = call_tool(params)
