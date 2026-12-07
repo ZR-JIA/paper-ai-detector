@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-ai-detector"
+version = "1.0.0"
+description = "Offline CPU scientific paper structural AI-risk detector, minimum-applicable-window segment localizer, local Web UI, and stdio MCP server (ProseShield v2.2)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Chenchen Wang", email = "wangchengzhi22@mails.ucas.ac.cn" }
+]
+keywords = ["ai-detection", "scientific-writing", "stylometry", "mcp-server", "nlp", "pytorch"]
+dependencies = [
+  "torch>=2.0.0",
+  "numpy>=1.24.0",
+  "PyMuPDF>=1.23.0",
+  "python-docx>=1.0.0",
+  "lxml>=4.9.0",
+]
+
+[project.scripts]
+paper-ai-detector = "paper_ai_detector.cli:main"
+paper-ai-detector-mcp = "paper_ai_detector.mcp_server:run_stdio"
+
+[tool.setuptools.packages.find]
+include = ["paper_ai_detector*", "artifacts*"]
+
+[tool.setuptools.package-data]
+artifacts = ["*.pt", "*.json", "*.csv"]

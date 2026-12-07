@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "paper_ai_detector": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-u",
+        "/absolute/path/to/paper-ai-detector/paper_ai_detector/mcp_server.py"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}
